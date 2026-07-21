@@ -1,36 +1,61 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# 🎒 Sınıf Macerası
 
-## Getting Started
+10-11 yaş grubundaki çocuklar için tasarlanmış, eğlenceli ve öğretici bir eğitim oyunu. Kullanıcılar kendi profillerini oluşturur, sanal bir sınıfa katılır ve beş farklı branşta (Matematik, Türkçe, Resim, Beden Eğitimi, İngilizce) ünite ünite ilerleyerek konu anlatımlarını, testleri, boşluk doldurma ve eşleştirme etkinliklerini tamamlar.
 
-First, run the development server:
+**🔗 Canlı Demo:** [sinif-macerasi.vercel.app](https://sinif-macerasi.vercel.app)
+
+## ✨ Özellikler
+
+- **Profil Sistemi** — Ad-soyad, benzersiz kullanıcı adı ve özelleştirilebilir avatar ile hesap oluşturma; kullanıcı adıyla tekrar giriş yapabilme
+- **5 Branş, 5'er Ünite** — Her dersin kendine özgü bir öğretmen karakteri var; toplam 25 ünite, her biri konu anlatımı + 3 farklı etkinlik türü içeriyor
+- **Ünite Kilit Sistemi** — Bir sonraki üniteye geçmek için önceki ünitenin tamamlanması gerekiyor
+- **Etkileşimli Etkinlikler** — Çoktan seçmeli test, boşluk doldurma ve sürükle-bırak tarzı eşleştirme oyunları
+- **Tekrar Kutusu** — Yanlış cevaplanan sorular ünite sonunda otomatik olarak tekrar soruluyor
+- **Yıldız ve İlerleme Takibi** — Her ünite performansa göre 1-3 yıldızla puanlanıyor, kişisel ilerleme paneli tüm dersleri özetliyor
+- **Günlük Görevler** — Her gün otomatik yenilenen, her dersten birer görev ve sosyal gelişim odaklı görevler içeren işaretlenebilir bir to-do listesi
+
+## 🛠️ Teknoloji
+
+| Katman | Teknoloji |
+|---|---|
+| Framework | [Next.js 16](https://nextjs.org) (App Router, Server Actions) |
+| Dil | TypeScript |
+| Stil | Tailwind CSS 4 |
+| Veritabanı | PostgreSQL ([Neon](https://neon.tech)) |
+| ORM | [Prisma](https://www.prisma.io) (driver adapters) |
+| Deploy | [Vercel](https://vercel.com) |
+
+## 🚀 Yerelde Çalıştırma
 
 ```bash
+# Bağımlılıkları kur
+npm install
+
+# .env dosyasına bir PostgreSQL bağlantı adresi tanımla
+# DATABASE_URL="postgresql://..."
+
+# Veritabanı şemasını uygula
+npx prisma migrate dev
+
+# Geliştirme sunucusunu başlat
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Uygulama [http://localhost:3000](http://localhost:3000) adresinde çalışmaya başlayacaktır.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## 📁 Proje Yapısı
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```
+src/
+├── app/
+│   ├── profil/          # Profil oluşturma ve giriş
+│   └── sinif/            # Sınıf, ders, ünite ve görev sayfaları
+├── components/            # Paylaşılan UI bileşenleri ve etkinlik türleri
+└── lib/                   # İçerik verisi, veritabanı erişimi, iş mantığı
+prisma/
+└── schema.prisma          # Veritabanı şeması
+```
 
-## Learn More
+## 📄 Lisans
 
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Bu proje kişisel bir portföy çalışmasıdır.
